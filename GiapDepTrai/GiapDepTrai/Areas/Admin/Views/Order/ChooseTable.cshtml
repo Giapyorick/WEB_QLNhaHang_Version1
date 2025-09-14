@@ -1,0 +1,210 @@
+﻿@model List<GiapDepTrai.Models.TblTable>
+
+
+
+<main class="flex-grow-1 p-4 bg-light">
+    <div class="container-fluid">
+        <h1 class="text-gradient mb-5 text-center animate__animated animate__fadeInDown">Chọn bàn ăn</h1>
+
+        <!-- Thông báo -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-md-8">
+                @if (ViewBag.AlertMessage != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show shadow-lg animate__animated animate__bounceIn mt-4" role="alert">
+                        @ViewBag.AlertMessage
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="jct">
+            <div class="box-list">
+                
+               @foreach (var item in Model)
+                {
+                    <div class="box-item">
+                        <div class="container1">
+                            @if (item.Status is not null)
+                            {
+                                <div class="card" style="@GetTableClass(item.Status)">
+                                    <h2>@item.TableName</h2>
+                                    <span>Hover me</span>
+                                    <div class="pic"></div>
+                                    <a style="@GetTableClass(item.Status)" 
+                                    href="~/Admin/Order/EmployeeOrder?TableID=@item.TableId&EmployeeID=@ViewBag.Order_EmployeeID_ChooseTB&BranchID=@ViewBag.Order_BranchID_ChooseTB">
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+                </div>
+            </div>
+        
+        
+    </div>
+</main>
+
+@functions {
+    public string GetTableClass(string status)
+    {
+        return status switch
+        {
+            "Trỗng" => "background: linear-gradient(60deg,rgb(24, 24, 68) 0%,rgba(8, 70, 156, 0.78) 100%);",
+            "Bảo trì" => "background: linear-gradient(60deg,rgb(71, 27, 27) 0%,rgba(151, 13, 6, 0.83) 100%);",
+            "Đã đặt bàn" => "background: linear-gradient(60deg,rgba(211, 218, 209, 0.83) 0%, rgb(64, 65, 64)  100%););",
+            _ => "background: linear-gradient(60deg, #151516 0%, #1d2229 100%);"
+        };
+    }
+}
+<script>
+    @if (TempData["AlertMessage"] != null)
+    {
+        <text>
+            $(document).ready(function() {
+                $('.alert').alert();
+            });
+        </text>
+    }
+</script>
+<style>
+.jct {
+display: flex;
+flex-direction: column;
+align-items: center;
+height: 100vh;
+width: 100%;
+background-color: none;
+}
+
+.box-list {
+width: 100%;
+display: flex;
+flex-wrap: wrap;
+justify-content: space-between;
+background-color: none;
+padding: 20px;
+}
+
+.box-item {
+width: calc(33.33% - 20px);
+margin-bottom: 20px; 
+background-color: none;
+border-radius: 10px;
+padding: 15px;
+box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.container1 .card .pic {
+z-index: 98;
+width: 100%;
+height: 100%;
+background-image: url('/assets/images/Customer/Customer_94dfb785-4ee9-427c-8399-6668ff671deb.jpg');
+background-size: cover;
+border-radius: 12px;
+filter: grayscale(100%); 
+transition: 0.3s ease;
+}
+
+.container1 {
+width: 100%;
+height: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+}
+
+.container1 .card {
+position: relative;
+width: 100%;
+height: 175px;
+padding: 15px;
+overflow: hidden;
+margin-bottom: 15px;
+border-radius: 20px;
+box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.container1 .card h2 {
+z-index: 99;
+position: absolute;
+bottom: 25px;
+right: 130px;
+font-size: 20px;
+font-weight: 700;
+color: #fff;
+pointer-events: none;
+transition: 0.2s ease;
+text-shadow: 2px 2px 5px rgba(7, 7, 7, 0.93);
+}
+
+.container1 .card p {
+z-index: 100;
+position: absolute;
+bottom: 30px;
+right: 130px;
+width: 150px;
+color: #fff;
+opacity: 0;
+font-size: 12px;
+text-align: right;
+letter-spacing: 1px;
+transition: 0.2s ease;
+}
+
+.container1 .card span {
+z-index: 99;
+position: absolute;
+top: 25px;
+right: 35px;
+font-size: 11px;
+letter-spacing: 1px;
+writing-mode: vertical-lr;
+transition: 0.2s ease;
+text-shadow: 2px 2px 5px rgb(7, 7, 7);
+opacity: 0.7;
+}
+
+.container1 .card a {
+position: absolute;
+right: 30px;
+bottom: 40px;
+width: 30px;
+height: 30px;
+border: none;
+border-radius: 50%;
+cursor: pointer;
+outline: none;
+z-index: 101;
+transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.container1 .card:hover a {
+transform: scale(16.5);
+opacity: 0;
+}
+
+.container1 .card:hover h2 {
+bottom: 80px;
+right: 50px;
+}
+
+.container .card:hover p {
+opacity: 1;
+right: 60px;
+}
+
+.container1 .card:hover span {
+opacity: 0;
+right: 60px;
+}
+
+.container1 .card:hover .pic {
+filter: grayscale(0);
+width: 100%;
+height: 200px;
+}
+</style>
+

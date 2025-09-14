@@ -1,0 +1,56 @@
+﻿@model IList<TblNavigationHome>
+@{
+    var item = Model.FirstOrDefault(n => n.IsActive == true);
+
+    <div class="col-md-4">
+
+        <!--begin blog-item -->
+        <div class="blog-item">
+
+            <!--begin popup image -->
+            <div class="popup-wrapper">
+                <div class="popup-gallery">
+                    <a href="#about" class="scrool"><img src="@item.PicNav1" class="width-100" alt="pic"><span class="eye-wrapper"></span><span class="text">@item.Nav1</span></a>
+                </div>
+            </div>
+            <!--begin popup image -->
+
+        </div>
+        <!--end blog-item -->
+
+    </div>
+    <div class="col-md-4">
+
+        <!--begin blog-item -->
+        <div class="blog-item">
+
+            <!--begin popup image -->
+            <div class="popup-wrapper">
+                <div class="popup-gallery">
+                    <a href="#menu" class="scrool"><img src="@item.PicNav2" class="width-100" alt="pic"><span class="eye-wrapper"></span><span class="text">@item.Nav2</span></a>
+                </div>
+            </div>
+            <!--begin popup image -->
+
+        </div>
+        <!--end blog-item -->
+
+    </div>
+    <div class="col-md-4">
+
+        <!--begin blog-item -->
+        <div class="blog-item">
+
+            <!--begin popup image -->
+            <div class="popup-wrapper">
+                <div class="popup-gallery">
+                    <a href="#events" class="scrool"><img src="@item.PicNav3" class="width-100" alt="pic"><span class="eye-wrapper"></span><span class="text">@item.Nav3</span></a>
+                </div>
+            </div>
+            <!--begin popup image -->
+
+        </div>
+        <!--end blog-item -->
+
+    </div>
+}
